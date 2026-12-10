@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial District Barbershop | San Francisco</title>
+<meta name="description" content="Barber shop at 456 Montgomery St in San Francisco's Financial District. Haircuts and beard care.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colors ===== */
+:root{color-scheme:light;--bg:#eef2f3;--card:#fff;--ink:#14233b;--red:#b3262d;--board:#14233b;--line:#14233b22}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1828;--card:#16253d;--ink:#e8eef2;--red:#e8686d;--board:#1b2c48;--line:#e8eef22a}
+/* ===== Basics ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.7 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;font-weight:900}
+h1{font-size:clamp(4rem,13vw,9.5rem)}
+h2{font-size:clamp(2.6rem,6vw,4rem);margin-bottom:1rem}
+h3{font-size:1.8rem;margin-bottom:.4rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:0 1.5rem}
+section{padding-block:6.5rem;border-bottom:1px solid var(--line)}
+.intro{max-width:52ch;margin-bottom:2.5rem}
+.pole{height:18px;background:repeating-linear-gradient(135deg,#b3262d 0 22px,#fff 22px 44px,#1f4e9c 44px 66px,#fff 66px 88px)}
+/* ===== Navigation and buttons ===== */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.75rem;padding-block:1rem;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:700}
+nav a:hover{color:var(--red)}
+.btn{display:inline-block;padding:.8rem 1.5rem;margin:0 .6rem .8rem 0;border:2px solid var(--red);font:700 1rem "Source Sans 3",system-ui,sans-serif;text-decoration:none;color:var(--ink);background:transparent;cursor:pointer}
+.btn.main,.btn[aria-pressed="true"]{background:#b3262d;border-color:#b3262d;color:#fff}
+#theme{margin:0 0 0 auto;padding:.3rem .9rem}
+.lead{font-size:1.4rem;max-width:36ch;margin:1.5rem 0 2rem}
+#status{font-weight:700;margin-top:1rem}
+/* ===== Cards, board, barbers ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.card{background:var(--card);border:1px solid var(--line);padding:1.75rem}
+.board{background:var(--board);color:#f7f9fa;padding:2.5rem clamp(1.25rem,5vw,3.5rem);border:8px double #f7f9fa}
+.board p{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:2px dotted #ffffff44}
+.days{display:flex;flex-wrap:wrap;gap:.35rem;margin:.75rem 0}
+.days span{padding:.1rem .55rem;border:1px solid var(--line);font-size:.95rem;opacity:.5}
+.days span.on{background:#14233b;color:#fff;opacity:1}
+/* ===== Photos ===== */
+.slot{position:relative;aspect-ratio:4/3;border:3px dashed var(--red);display:grid;place-items:center;text-align:center;padding:1rem;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);z-index:1;cursor:zoom-in}
+.logo{width:170px;aspect-ratio:1;margin-bottom:2rem;padding:.5rem}
+.logo img{object-fit:contain;cursor:auto}
+.card .slot{aspect-ratio:1;margin-bottom:1.25rem}
+dialog{margin:auto;border:0;background:none;max-width:92vw}
+dialog img{max-width:90vw;max-height:80vh;display:block}
+dialog::backdrop{background:#000d}
+/* ===== Hours, planner, questions, map ===== */
+table{width:100%;border-collapse:collapse;margin-bottom:2.5rem}
+td{padding:.8rem .5rem;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+tr.now{background:#b3262d;color:#fff}
+select{font:inherit;padding:.6rem;margin:0 .6rem .8rem 0;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);padding:1.1rem 1.4rem;margin-bottom:1rem}
+summary{font-weight:700;cursor:pointer}
+iframe{width:100%;height:360px;border:0}
+footer{padding:3rem 0 6rem;text-align:center}
+.call{display:none}
+@media(max-width:600px){.call{display:block;position:fixed;bottom:0;left:0;right:0;z-index:6;background:#b3262d;color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<nav aria-label="Main"><div class="wrap">
+  <a href="#top">Home</a><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#questions">Questions</a><a href="#visit">Visit</a>
+  <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
+</div></nav>
+
+<main class="wrap">
+  <section id="top">
+    <figure class="slot logo"><img src="logo.png" alt="Shop logo" onerror="this.remove()"><figcaption>Shop logo<br>Add logo.png</figcaption></figure>
+    <h1>Financial District Barbershop</h1>
+    <p class="lead">Haircuts and beard care at 456 Montgomery Street, San Francisco.</p>
+    <a class="btn main" href="tel:+14157817007">Call (415) 781-7007</a>
+    <a class="btn" href="#barbers">See who’s working</a>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <p class="intro">Call ahead to book and to confirm today’s prices.</p>
+    <div class="board">
+      <p>Haircut <b>Call for price</b></p>
+      <p>Beard care <b>Call for price</b></p>
+    </div>
+  </section>
+
+  <section id="barbers">
+    <h2>Our barbers</h2>
+    <p class="intro">Pick a day to see who is scheduled.</p>
+    <div id="filter"></div>
+    <div class="grid" id="team"></div>
+    <p id="nobody"></p>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p class="intro">Tap a photo to see it larger.</p>
+    <div class="grid" id="photos"></div>
+  </section>
+
+  <section id="hours">
+    <h2>Opening hours</h2>
+    <p class="intro">Today is highlighted.</p>
+    <table id="table"></table>
+    <h3>Plan your visit</h3>
+    <p>Choose a day and time to check whether the shop is open.</p>
+    <select id="day" aria-label="Day"></select>
+    <select id="time" aria-label="Time"></select>
+    <p id="answer" role="status"></p>
+  </section>
+
+  <section id="questions">
+    <h2>Questions</h2>
+    <details><summary>Should I book first?</summary><p>Yes, calling ahead is recommended.</p></details>
+    <details><summary>How should I pay?</summary><p>Some listings say cash only, so bring cash or ask when you call.</p></details>
+    <details><summary>Are you open on weekends?</summary><p>This site lists weekends as closed. Call to confirm.</p></details>
+  </section>
+
+  <section id="visit">
+    <h2>Visit us</h2>
+    <p class="intro">456 Montgomery St, San Francisco, CA 94104</p>
+    <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=456+Montgomery+St+San+Francisco+CA+94104">Get directions</a>
+    <button class="btn" id="copy" type="button">Copy address</button>
+    <button class="btn" id="save" type="button">Save to contacts</button>
+    <iframe title="Map to the shop" loading="lazy" src="https://www.google.com/maps?q=456+Montgomery+St,+San+Francisco,+CA+94104&output=embed"></iframe>
+  </section>
+</main>
+
+<dialog id="viewer"><img alt=""><form method="dialog"><button class="btn main">Close</button></form></dialog>
+<div class="pole" aria-hidden="true"></div>
+<footer>Financial District Barbershop · <a href="tel:+14157817007">(415) 781-7007</a> · <a href="#top">Back to top</a></footer>
+<a class="call" href="tel:+14157817007">Call the shop</a>
+
+<script>
+/* ===== EDIT SHOP HOURS HERE (24-hour clock, 18.5 = 6:30 pm, null = closed) ===== */
+const hours = { Mon:[9,18.5], Tue:[9,18.5], Wed:[9,18.5], Thu:[9,18.5], Fri:[9,18.5], Sat:null, Sun:null };
+
+/* ===== EDIT BARBERS HERE. Confirm every name and day with the shop. ===== */
+const barbers = [
+  { name:"Leo",      photo:"barber1.jpg", days:["Mon","Tue","Wed","Thu","Fri"], hours:"9 am to 6:30 pm" },
+  { name:"Barber 2", photo:"barber2.jpg", days:["Tue","Wed","Thu"],             hours:"10 am to 5 pm" },
+  { name:"Barber 3", photo:"barber3.jpg", days:["Mon","Thu","Fri"],             hours:"11 am to 6:30 pm" }
+];
+
+const $ = id => document.getElementById(id);
+const week = Object.keys(hours);
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+  timeZone:"America/Los_Angeles", weekday:"short", hour:"numeric", minute:"numeric", hourCycle:"h23"
+}).formatToParts(new Date()).map(x => [x.type, x.value]));
+const today = parts.weekday;
+const now = +parts.hour + parts.minute / 60;
+const clock = t => `${Math.floor(t) % 12 || 12}${t % 1 ? ":30" : ""} ${t < 12 ? "am" : "pm"}`;
+const isOpen = (d, t) => hours[d] && t >= hours[d][0] && t < hours[d][1];
+
+$("status").textContent = isOpen(today, now) ? `Open now until ${clock(hours[today][1])}` : "Closed right now";
+
+$("table").innerHTML = week.map(d => `<tr class="${d === today ? "now" : ""}"><td>${d}</td><td>${hours[d] ? clock(hours[d][0]) + " to " + clock(hours[d][1]) : "Closed"}</td></tr>`).join("");
+
+const slot = (file, label) =>
+  `<figure class="slot"><img src="${file}" alt="${label}" onerror="this.remove()"><figcaption>${label}<br>Add ${file}</figcaption></figure>`;
+
+/* Barbers with day filter */
+function showTeam(day) {
+  const list = barbers.filter(b => day === "All" || b.days.includes(day));
+  $("team").innerHTML = list.map(b => `<article class="card">${slot(b.photo, b.name)}<h3>${b.name}</h3>
+    <div class="days">${week.slice(0,5).map(d => `<span class="${b.days.includes(d) ? "on" : ""}">${d}</span>`).join("")}</div>
+    <p>${b.hours}</p><p><b>${b.days.includes(today) ? "Scheduled today" : "Off today"}</b></p></article>`).join("");
+  $("nobody").textContent = list.length ? "" : "No barbers are scheduled that day.";
+  [...$("filter").children].forEach(btn => btn.setAttribute("aria-pressed", btn.textContent === day));
+}
+["All", ...week].forEach(d => {
+  const btn = document.createElement("button");
+  btn.className = "btn"; btn.type = "button"; btn.textContent = d;
+  btn.onclick = () => showTeam(d);
+  $("filter").append(btn);
+});
+showTeam("All");
+
+/* Gallery and large photo view */
+$("photos").innerHTML = ["Shop front","Inside the shop","The chair","A recent haircut","A beard trim","The team"]
+  .map((label, i) => slot(`photo${i + 1}.jpg`, label)).join("");
+$("photos").onclick = e => {
+  if (e.target.tagName !== "IMG") return;
+  const big = $("viewer").querySelector("img");
+  big.src = e.target.src; big.alt = e.target.alt;
+  $("viewer").showModal();
+};
+
+/* Visit planner */
+$("day").innerHTML = week.map(d => `<option ${d === today ? "selected" : ""}>${d}</option>`).join("");
+for (let t = 8; t <= 20; t += .5) $("time").add(new Option(clock(t), t));
+const check = () => $("answer").textContent = isOpen($("day").value, +$("time").value) ? "The shop is open then." : "The shop is closed then.";
+$("day").onchange = $("time").onchange = check;
+check();
+
+/* Dark mode, copy address, save contact */
+$("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme").setAttribute("aria-pressed", dark);
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText("456 Montgomery St, San Francisco, CA 94104"); $("copy").textContent = "Address copied"; }
+  catch { $("copy").textContent = "Couldn’t copy"; }
+};
+$("save").onclick = () => {
+  const card = "BEGIN:VCARD\nVERSION:3.0\nFN:Financial District Barbershop\nORG:Financial District Barbershop\nTEL:+14157817007\nADR:;;456 Montgomery St;San Francisco;CA;94104\nEND:VCARD";
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([card], { type:"text/vcard" }));
+  link.download = "barbershop.vcf";
+  link.click();
+};
+</script>
+</body>
+</html>
